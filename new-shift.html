@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Shift - Work Tracker</title>
+    <link rel="apple-touch-icon" href="udinese.jpg">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body>
+
+    <header>
+        <img src="udinese.jpg" alt="App icon">
+        <h1>Work Tracker</h1>
+
+        <details>
+            <summary>&#9776;</summary>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="new-shift.html">New Shift</a></li>
+                    <li><a href="hours-summary.html">Hours Summary</a></li>
+                    <li><a href="calendar.html">Calendar</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                </ul>
+            </nav>
+        </details>
+    </header>
+
+    <main>
+        <section id="new-shift-section">
+            <h2>Add Work Shift</h2>
+            <form id="shift-form">
+                <label for="shift-date">Date (Past, Today, or Future)</label>
+                <input type="date" id="shift-date" required>
+
+                <label for="start-time">Start Time</label>
+                <input type="time" id="start-time" value="08:00" required>
+
+                <label for="end-time">End Time</label>
+                <input type="time" id="end-time" value="17:00" required>
+
+                <label for="break-minutes">Break (minutes)</label>
+                <input type="number" id="break-minutes" value="60" min="0">
+
+                <label for="hourly-rate">Hourly Rate (€)</label>
+                <input type="number" id="hourly-rate" step="0.5" value="10" min="0">
+
+                <label for="room-note">Room / Notes</label>
+                <input type="text" id="room-note" placeholder="e.g. Room 1 - Project A">
+
+                <button type="submit">Save Shift</button>
+            </form>
+            <p id="shift-feedback"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Email: <a href="mailto:youremail@example.com">youremail@example.com</a></p>
+        <p>Work Tracker — Personal App</p>
+    </footer>
+
+</body>
+</html>

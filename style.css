@@ -1,0 +1,372 @@
+/* 1. Impostazioni generali della pagina */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f2f2f7;
+    color: #1c1c1e;
+    margin: 0;
+    padding: 0;
+}
+
+/* 2. Intestazione (Header): icona a sinistra, titolo al centro, 3 sbarrette a destra */
+header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 12px 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+header img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+header h1 {
+    font-size: 18px;
+    margin: 0;
+    text-align: center;
+}
+
+/* Menu a tendina con le 3 sbarrette */
+details summary {
+    list-style: none;
+    font-size: 24px;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Nasconde la freccetta di default su Safari/iPhone */
+details summary::-webkit-details-marker {
+    display: none;
+}
+
+details nav {
+    position: absolute;
+    right: 16px;
+    top: 64px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    border: 1px solid #e5e5ea;
+    z-index: 10;
+    min-width: 170px;
+}
+
+details ul {
+    list-style: none;
+    margin: 0;
+    padding: 6px 0;
+}
+
+details li a {
+    display: block;
+    padding: 10px 16px;
+    text-decoration: none;
+    color: #1c1c1e;
+    font-weight: 500;
+}
+
+details li a:hover {
+    background-color: #f2f2f7;
+}
+
+/* 3. Contenuto centrale e card */
+main {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+section {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+
+/* Foto dello studio con animazione */
+#stadium img {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+    animation: floatPhoto 3s ease-in-out infinite;
+}
+
+@keyframes floatPhoto {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* 9. Stile uniforme e responsive per tutte le immagini delle sezioni */
+section img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+    display: block;
+    margin-bottom: 12px;
+    border: 1px solid #e5e5ea;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    background-color: #e5e5ea;
+}
+
+/* Immagine principale dello stadio leggermente più alta e con animazione */
+#studio img {
+    height: 220px;
+    animation: floatPhoto 3s ease-in-out infinite;
+}
+
+@keyframes floatPhoto {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* Titoli e testi delle card delle stanze */
+.room-card h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 17px;
+    color: #1c1c1e;
+}
+
+.room-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #3a3a3c;
+}
+
+.room-card h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 17px;
+    color: #1c1c1e;
+}
+
+.room-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #3a3a3c;
+}
+
+/* 4. Footer in fondo */
+footer {
+    text-align: center;
+    padding: 20px 16px;
+    font-size: 13px;
+    color: #636366;
+}
+
+footer a {
+    color: #007aff;
+    text-decoration: none;
+}
+
+/* 5. Moduli (Form, Label, Input e Pulsanti) */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 12px;
+    margin-bottom: 4px;
+    color: #3a3a3c;
+}
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 16px;
+    border: 1px solid #d1d1d6;
+    border-radius: 10px;
+    background-color: #fafafa;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+input:focus {
+    outline: none;
+    border-color: #007aff;
+    background-color: #ffffff;
+}
+
+button {
+    margin-top: 18px;
+    padding: 13px;
+    background-color: #007aff;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:active {
+    opacity: 0.85;
+}
+
+/* 6. Tabelle (Hours Summary) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+th, td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid #e5e5ea;
+}
+
+th {
+    color: #636366;
+    font-weight: 600;
+    background-color: #f9f9fb;
+}
+
+/* 7. Liste dei turni nel Calendario */
+#future-shifts-list,
+#past-shifts-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#future-shifts-list li,
+#past-shifts-list li {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background-color: #f2f2f7;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+#future-shifts-list li {
+    border-left: 4px solid #34c759;
+}
+
+#past-shifts-list li {
+    border-left: 4px solid #007aff;
+}
+
+/* 8. Griglia Calendario Mensile */
+.calendar-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.calendar-nav button {
+    width: auto;
+    margin-top: 0;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+#current-month-label {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #636366;
+    margin-bottom: 8px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.day-cell {
+    min-height: 46px;
+    border: 1px solid #d1d1d6;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #1c1c1e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.day-cell.empty {
+    background-color: transparent;
+    border-color: transparent;
+    color: transparent;
+    cursor: default;
+}
+
+.day-cell.is-today {
+    border: 2px solid #1c1c1e;
+    font-weight: 700;
+}
+
+.day-cell.has-past {
+    background-color: #eef6ff;
+    border-color: #007aff;
+    color: #0051a8;
+}
+
+.day-cell.has-future {
+    background-color: #eefcf2;
+    border-color: #34c759;
+    color: #1b7a34;
+}
+
+.day-cell.selected {
+    background-color: #007aff;
+    border-color: #0051a8;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.btn-delete {
+    margin-top: 8px;
+    padding: 6px 10px;
+    background-color: #ffe5e5;
+    color: #d70015;
+    border: 1px solid #d70015;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}

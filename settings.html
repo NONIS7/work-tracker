@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Work Tracker</title>
+    <link rel="apple-touch-icon" href="udinese.jpg">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body>
+
+    <header>
+        <img src="udinese.jpg" alt="App icon">
+        <h1>Work Tracker</h1>
+
+        <details>
+            <summary>&#9776;</summary>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="new-shift.html">New Shift</a></li>
+                    <li><a href="hours-summary.html">Hours Summary</a></li>
+                    <li><a href="calendar.html">Calendar</a></li>
+                    <li><a href="settings.html">Settings</a></li>
+                </ul>
+            </nav>
+        </details>
+    </header>
+
+    <main>
+        <section id="default-preferences">
+            <h2>Default Shift Preferences</h2>
+            <form id="settings-form">
+                <label for="default-rate">Default Hourly Rate (€)</label>
+                <input type="number" id="default-rate" step="0.5" value="10" min="0">
+
+                <label for="default-break">Default Break (minutes)</label>
+                <input type="number" id="default-break" value="60" min="0">
+
+                <label for="contact-email">Contact Email</label>
+                <input type="email" id="contact-email" placeholder="youremail@example.com">
+
+                <button type="submit">Save Settings</button>
+            </form>
+            <p id="settings-feedback"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Email: <a href="mailto:youremail@example.com">youremail@example.com</a></p>
+        <p>Work Tracker — Personal App</p>
+    </footer>
+
+</body>
+</html>
