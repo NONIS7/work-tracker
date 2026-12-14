@@ -1,4 +1,17 @@
-/* 1. Impostazioni generali della pagina */
+/* 1. Impostazioni generali della pagina e adattamento iPhone */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
     font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: #f2f2f7;
@@ -14,7 +27,7 @@ header {
     justify-content: space-between;
     align-items: center;
     background-color: #ffffff;
-    padding: 12px 16px;
+    padding: calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 12px calc(16px + env(safe-area-inset-left));
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
@@ -23,6 +36,7 @@ header img {
     height: 40px;
     border-radius: 50%;
     object-fit: cover;
+    flex-shrink: 0;
 }
 
 header h1 {
@@ -37,6 +51,7 @@ details summary {
     font-size: 24px;
     cursor: pointer;
     user-select: none;
+    padding: 4px 8px;
 }
 
 /* Nasconde la freccetta di default su Safari/iPhone */
@@ -46,8 +61,8 @@ details summary::-webkit-details-marker {
 
 details nav {
     position: absolute;
-    right: 16px;
-    top: 64px;
+    right: calc(16px + env(safe-area-inset-right));
+    top: calc(64px + env(safe-area-inset-top));
     background-color: #ffffff;
     border-radius: 12px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
@@ -77,8 +92,10 @@ details li a:hover {
 /* 3. Contenuto centrale e card */
 main {
     max-width: 480px;
+    width: 100%;
     margin: 0 auto;
-    padding: 16px;
+    padding: 16px calc(16px + env(safe-area-inset-right)) 16px calc(16px + env(safe-area-inset-left));
+    min-width: 0;
 }
 
 section {
@@ -87,94 +104,14 @@ section {
     padding: 16px;
     margin-bottom: 16px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-}
-
-
-/* Foto dello studio con animazione */
-#stadium img {
-    width: 100%;
-    border-radius: 12px;
-    display: block;
-    animation: floatPhoto 3s ease-in-out infinite;
-}
-
-@keyframes floatPhoto {
-    0% {
-        transform: translateY(0px);
-    }
-    50% {
-        transform: translateY(-6px);
-    }
-    100% {
-        transform: translateY(0px);
-    }
-}
-
-/* 9. Stile uniforme e responsive per tutte le immagini delle sezioni */
-section img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 12px;
-    display: block;
-    margin-bottom: 12px;
-    border: 1px solid #e5e5ea;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    background-color: #e5e5ea;
-}
-
-/* Immagine principale dello stadio leggermente più alta e con animazione */
-#studio img {
-    height: 220px;
-    animation: floatPhoto 3s ease-in-out infinite;
-}
-
-@keyframes floatPhoto {
-    0% {
-        transform: translateY(0px);
-    }
-    50% {
-        transform: translateY(-6px);
-    }
-    100% {
-        transform: translateY(0px);
-    }
-}
-
-/* Titoli e testi delle card delle stanze */
-.room-card h3 {
-    margin-top: 0;
-    margin-bottom: 10px;
-    font-size: 17px;
-    color: #1c1c1e;
-}
-
-.room-card p {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.45;
-    color: #3a3a3c;
-}
-
-.room-card h3 {
-    margin-top: 0;
-    margin-bottom: 10px;
-    font-size: 17px;
-    color: #1c1c1e;
-}
-
-.room-card p {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.45;
-    color: #3a3a3c;
+    max-width: 100%;
+    min-width: 0;
 }
 
 /* 4. Footer in fondo */
 footer {
     text-align: center;
-    padding: 20px 16px;
+    padding: 20px calc(16px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
     font-size: 13px;
     color: #636366;
 }
@@ -184,10 +121,12 @@ footer a {
     text-decoration: none;
 }
 
-/* 5. Moduli (Form, Label, Input e Pulsanti) */
+/* 5. Moduli (Form, Label, Input e Pulsanti su iOS) */
 form {
     display: flex;
     flex-direction: column;
+    max-width: 100%;
+    min-width: 0;
 }
 
 label {
@@ -198,18 +137,37 @@ label {
     color: #3a3a3c;
 }
 
-input {
+input,
+select,
+textarea {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 10px 12px;
     font-size: 16px;
     border: 1px solid #d1d1d6;
     border-radius: 10px;
     background-color: #fafafa;
-    box-sizing: border-box;
+    color: #1c1c1e;
     font-family: inherit;
 }
 
-input:focus {
+input[type="date"],
+input[type="time"],
+input[type="month"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    line-height: 1.2;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
     outline: none;
     border-color: #007aff;
     background-color: #ffffff;
@@ -225,10 +183,39 @@ button {
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
+    max-width: 100%;
+    -webkit-tap-highlight-color: transparent;
 }
 
 button:active {
     opacity: 0.85;
+}
+
+.btn-edit {
+    display: inline-block;
+    margin-top: 8px;
+    margin-right: 8px;
+    padding: 6px 12px;
+    background-color: #e5f1ff;
+    color: #007aff;
+    border: 1px solid #007aff;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-delete {
+    margin-top: 8px;
+    padding: 6px 10px;
+    background-color: #ffe5e5;
+    color: #d70015;
+    border: 1px solid #d70015;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
 }
 
 /* 6. Tabelle (Hours Summary) */
@@ -239,7 +226,8 @@ table {
     font-size: 14px;
 }
 
-th, td {
+th,
+td {
     text-align: left;
     padding: 10px 8px;
     border-bottom: 1px solid #e5e5ea;
@@ -252,6 +240,7 @@ th {
 }
 
 /* 7. Liste dei turni nel Calendario */
+#selected-day-shifts,
 #future-shifts-list,
 #past-shifts-list {
     list-style: none;
@@ -261,6 +250,10 @@ th {
 
 #future-shifts-list li,
 #past-shifts-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
     padding: 10px 12px;
     border-radius: 10px;
     background-color: #f2f2f7;
@@ -298,7 +291,7 @@ th {
 
 .weekdays {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     text-align: center;
     font-size: 12px;
     font-weight: 700;
@@ -308,12 +301,13 @@ th {
 
 .calendar-grid {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 6px;
 }
 
 .day-cell {
     min-height: 46px;
+    min-width: 0;
     border: 1px solid #d1d1d6;
     border-radius: 10px;
     background-color: #ffffff;
@@ -326,6 +320,7 @@ th {
     font-weight: 600;
     cursor: pointer;
     padding: 4px;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .day-cell.empty {
@@ -359,14 +354,47 @@ th {
     font-weight: 700;
 }
 
-.btn-delete {
-    margin-top: 8px;
-    padding: 6px 10px;
-    background-color: #ffe5e5;
-    color: #d70015;
-    border: 1px solid #d70015;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
+/* 9. Stile uniforme e responsive per tutte le immagini delle sezioni */
+section img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+    display: block;
+    margin-bottom: 12px;
+    border: 1px solid #e5e5ea;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    background-color: #e5e5ea;
+}
+
+#studio img {
+    height: 220px;
+    animation: floatPhoto 3s ease-in-out infinite;
+}
+
+@keyframes floatPhoto {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.room-card h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 17px;
+    color: #1c1c1e;
+}
+
+.room-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #3a3a3c;
 }
