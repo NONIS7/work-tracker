@@ -243,9 +243,29 @@ function initHoursSummaryPage() {
 }
 
 /* --- CALENDAR PAGE --- */
+function isShiftCompleted(shift, nowDate = new Date()) {
+    const todayStr = formatDateISO(nowDate);
+    if (shift.date < todayStr) return true;
+    if (shift.date > todayStr) return false;
+
+    const [sH, sM] = String(shift.startTime || '00:00').split(':').map(Number);
+    const [eH, eM] = String(shift.endTime || '23:59').split(':').map(Number);
+
+    let startTotal = (sH || 0) * 60 + (sM || 0);
+    let endTotal = (eH || 0) * 60 + (eM || 0);
+
+    // Se il turno finisce dopo mezzanotte, non è ancora finito finché non supera endTotal del giorno dopo
+    if (endTotal < startTotal) {
+        return false;
+    }
+
+    const nowTotal = nowDate.getHours() * 60 + nowDate.getMinutes();
+    return nowTotal >= endTotal;
+}
+
 function formatShiftItem(s, includeDate = true) {
-    const isFuture = s.date > getTodayISO();
-    const statusLabel = isFuture ? 'Scheduled' : 'Completed';
+    const completed = isShiftCompleted(s);
+    const statusLabel = completed ? 'Completed' : 'Scheduled';
     const datePart = includeDate ? `<strong>${s.date}</strong> · ` : '';
     const notePart = s.roomNote ? ` · ${s.roomNote}` : '';
 
@@ -261,6 +281,29 @@ function formatShiftItem(s, includeDate = true) {
             </div>
         </li>
     `;
+}
+
+function renderPastAndFutureLists(shifts, todayStr) {
+    const futureEl = document.getElementById('future-shifts-list');
+    const pastEl = document.getElementById('past-shifts-list');
+
+    const sorted = [...shifts].sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime));
+    const upcomingOrActive = sorted.filter(s => !isShiftCompleted(s));
+    const completed = sorted.filter(s => isShiftCompleted(s)).reverse();
+
+    if (futureEl) {
+        futureEl.innerHTML = upcomingOrActive.length
+            ? upcomingOrActive.map(s => formatShiftItem(s, true)).join('')
+            : '<li>No upcoming shifts scheduled.</li>';
+        bindDeleteButtons(futureEl);
+    }
+
+    if (pastEl) {
+        pastEl.innerHTML = completed.length
+            ? completed.map(s => formatShiftItem(s, true)).join('')
+            : '<li>No past shifts recorded yet.</li>';
+        bindDeleteButtons(pastEl);
+    }
 }
 
 function renderCalendar() {
@@ -301,7 +344,8 @@ function renderCalendar() {
         if (dateStr === todayStr) cell.classList.add('is-today');
         if (dateStr === selectedDateStr) cell.classList.add('selected');
         if (dayShifts.length > 0) {
-            cell.classList.add(dateStr > todayStr ? 'has-future' : 'has-past');
+            const hasPending = dayShifts.some(s => !isShiftCompleted(s));
+            cell.classList.add(hasPending ? 'has-future' : 'has-past');
         }
 
         cell.addEventListener('click', () => selectDay(dateStr));
